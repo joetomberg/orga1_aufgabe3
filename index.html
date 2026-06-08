@@ -27,13 +27,18 @@
         .option.wrong { border-color: #ef4444; background-color: #7f1d1d; }
         .progress-bar { background-color: #334155; height: 6px; border-radius: 3px; margin-bottom: 30px; overflow: hidden; }
         .progress-fill { background-color: #38bdf8; height: 100%; width: 0%; transition: width 0.3s; }
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; color: #94a3b8; font-size: 0.9rem; }
-        input[type="text"], input[type="email"], textarea { width: 100%; padding: 12px; background-color: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 1rem; }
-        input:focus, textarea:focus { outline: none; border-color: #38bdf8; }
         .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center; }
         .alert-success { background-color: #14532d; color: #4ade80; border: 1px solid #22c55e; }
         .alert-error { background-color: #7f1d1d; color: #f87171; border: 1px solid #ef4444; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .wrapper { padding: 20px; margin: 10px auto; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .btn { padding: 10px 15px; font-size: 0.95rem; }
+            .quiz-box { padding: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -97,11 +102,11 @@
         <li>Empathie und mediative Kompetenz in Konfliktsituationen.</li>
     </ul>
 
-    <button class="btn" onclick="startQuiz()" style="margin-top: 20px;">Einstellungstest</button>
+    <button class="btn" onclick="startQuiz()" style="margin-top: 20px;">Zum Pre-Application Quiz wechseln</button>
 </div>
 
 <div class="wrapper hidden" id="view-quiz">
-    <h2>Einstellungstest</h2>
+    <h2>Pre-Application Quiz</h2>
     <p>Beantworten Sie die Fragen basierend auf der Stellenanzeige.</p>
 
     <div class="progress-bar">
@@ -116,36 +121,6 @@
     <div id="quiz-feedback" class="alert hidden"></div>
 
     <button class="btn" id="btn-next" onclick="nextQuestion()" disabled>Nächste Frage</button>
-</div>
-
-<div class="wrapper hidden" id="view-form">
-    <h2>Bewerbungsformular</h2>
-    <div class="alert alert-success">Quiz erfolgreich bestanden! Sie sind für das Verfahren qualifiziert.</div>
-
-    <form id="app-form" onsubmit="submitApplication(event)">
-        <div class="form-group">
-            <label for="name">Vollständiger Name</label>
-            <input type="text" id="name" required>
-        </div>
-        <div class="form-group">
-            <label for="email">E-Mail-Adresse</label>
-            <input type="email" id="email" required>
-        </div>
-        <div class="form-group">
-            <label for="motivation">Warum sind Sie der/die Richtige für die Mongolei-Expansion?</label>
-            <textarea id="motivation" rows="5" required></textarea>
-        </div>
-        <button type="submit" class="btn">Bewerbung verbindlich abschicken</button>
-    </form>
-</div>
-
-<div class="wrapper hidden" id="view-success">
-    <h2>Vielen Dank!</h2>
-    <div class="alert alert-success" style="font-size: 1.2rem; padding: 30px;">
-        Ihre Bewerbung ist erfolgreich in unserem System eingegangen.
-    </div>
-    <p style="text-align: center; margin-top: 20px;">Unser HR-Team wird Ihre Unterlagen prüfen und sich zeitnah mit
-        Ihnen in Verbindung setzen.</p>
 </div>
 
 <script>
@@ -240,15 +215,8 @@
         if (currentQuestion < quizData.length) {
             showQuestion();
         } else {
-            document.getElementById('view-quiz').classList.add('hidden');
-            document.getElementById('view-form').classList.remove('hidden');
+            document.getElementById('view-quiz').innerHTML = '<h2 style="text-align:center; margin-bottom:0;">Quiz beendet</h2>';
         }
-    }
-
-    function submitApplication(e) {
-        e.preventDefault();
-        document.getElementById('view-form').classList.add('hidden');
-        document.getElementById('view-success').classList.remove('hidden');
     }
 </script>
 </body>
