@@ -5,39 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Telecom Corp. - Karriere</title>
     <style>
+        :root {
+            --primary-green: #2ecc71;
+            --dark-green-1: #092917;
+            --dark-green-2: #176638;
+            --light-green: #97e6b8;
+            --primary-orange: #ffa500;
+            --light-orange: #ffd280;
+            --bg-body: #eaf6ef;
+            --bg-surface: #ffffff;
+            --border-light: #b3e3c6;
+            --white: #ffffff;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0f172a; color: #f8fafc; line-height: 1.6; padding: 20px; }
-        .wrapper { max-width: 800px; margin: 40px auto; background-color: #1e293b; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); padding: 40px; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg-body); color: var(--dark-green-1); line-height: 1.6; padding: 20px; }
+
+        .wrapper { max-width: 800px; margin: 40px auto; background-color: var(--bg-surface); border-radius: 12px; box-shadow: 0 8px 30px rgba(9, 41, 23, 0.08); padding: 50px; }
         .hidden { display: none; }
-        h1 { color: #38bdf8; font-size: 2.5rem; margin-bottom: 10px; }
-        h2 { color: #38bdf8; font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid #334155; padding-bottom: 10px; }
-        h3 { color: #f1f5f9; font-size: 1.3rem; margin: 20px 0 10px 0; }
-        p { margin-bottom: 15px; color: #cbd5e1; }
-        ul { margin-bottom: 20px; padding-left: 20px; color: #cbd5e1; }
+
+        h1 { color: var(--dark-green-1); font-size: 2.2rem; margin-bottom: 8px; font-weight: 700; }
+        h2 { color: var(--dark-green-2); font-size: 1.5rem; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--light-green); font-weight: 600; }
+        h3 { color: var(--dark-green-2); font-size: 1.2rem; margin: 24px 0 12px 0; font-weight: 600; }
+        p { margin-bottom: 16px; color: #2c4a3b; }
+        ul { margin-bottom: 24px; padding-left: 20px; color: #2c4a3b; }
         li { margin-bottom: 8px; }
-        .badge { background-color: #0369a1; color: #e0f2fe; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-bottom: 20px; }
-        .btn { display: inline-block; background-color: #0284c7; color: white; border: none; padding: 12px 24px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background-color 0.2s; text-decoration: none; text-align: center; width: 100%; }
-        .btn:hover { background-color: #0369a1; }
-        .btn:disabled { background-color: #475569; cursor: not-allowed; }
-        .quiz-box { background-color: #0f172a; padding: 25px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155; }
-        .option { background-color: #1e293b; border: 2px solid #334155; padding: 15px; border-radius: 8px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
-        .option:hover { border-color: #38bdf8; background-color: #1e293b; }
-        .option.selected { border-color: #38bdf8; background-color: #0c4a6e; }
-        .option.correct { border-color: #22c55e; background-color: #14532d; }
-        .option.wrong { border-color: #ef4444; background-color: #7f1d1d; }
-        .progress-bar { background-color: #334155; height: 6px; border-radius: 3px; margin-bottom: 30px; overflow: hidden; }
-        .progress-fill { background-color: #38bdf8; height: 100%; width: 0%; transition: width 0.3s; }
-        .alert { padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; text-align: center; }
-        .alert-success { background-color: #14532d; color: #4ade80; border: 1px solid #22c55e; }
-        .alert-error { background-color: #7f1d1d; color: #f87171; border: 1px solid #ef4444; }
+
+        .badge { background-color: var(--white); color: var(--primary-orange); padding: 6px 14px; border-radius: 50px; border: solid 1px; border-color: var(--primary-orange);font-size: 0.85rem; font-weight: 700; display: inline-block; margin-bottom: 24px; }
+        .subtitle { font-size: 1.1rem; margin-bottom: 32px; font-weight: 500; display: inline-block;}
+
+        .btn { display: inline-block; background-color: var(--primary-orange); color: #ffffff; border: none; padding: 14px 28px; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.2s ease; text-align: center; width: 100%; margin-top: 10px; box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2); }
+        .btn:hover { background-color: var(--light-orange); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(46, 204, 113, 0.3); }
+        .btn:disabled { color: var(--white); cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .quiz-box { background-color: var(--bg-surface); padding: 0; margin-bottom: 24px; }
+        .quiz-question { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; color: var(--dark-green-1); }
+
+        .option { background-color: var(--bg-surface); border: 2px solid var(--border-light); padding: 16px; border-radius: 8px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s ease; font-weight: 500; color: var(--dark-green-1); }
+        .option:hover { border-color: var(--primary-green); background-color: #f0fdf4; }
+        .option.selected { border-color: var(--primary-orange); background-color: var(--light-orange); color: var(--dark-green-1); }
+        .option.correct { border-color: var(--primary-green); background-color: var(--light-green); color: var(--dark-green-1); }
+        .option.wrong { border-color: #ef4444; background-color: #fee2e2; color: #991b1b; }
+
+        .progress-bar { background-color: #c2c2c2; height: 6px; border-radius: 3px; margin-bottom: 40px; overflow: hidden; }
+        .progress-fill { background-color: var(--primary-orange); height: 100%; width: 0%; transition: width 0.4s ease; }
+
+        .alert { padding: 16px; border-radius: 6px; margin-bottom: 24px; font-weight: 600; text-align: center; font-size: 0.95rem; }
+        .alert-success { background-color: var(--light-green); color: var(--dark-green-1); border: 1px solid var(--primary-green); }
+        .alert-error { background-color: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
 
         @media (max-width: 600px) {
-            body { padding: 10px; }
-            .wrapper { padding: 20px; margin: 10px auto; }
+            body { padding: 12px; }
+            .wrapper { padding: 30px 20px; margin: 0 auto; border-radius: 8px; border-top-width: 6px; }
             h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.4rem; }
-            .btn { padding: 10px 15px; font-size: 0.95rem; }
-            .quiz-box { padding: 15px; }
+            h2 { font-size: 1.3rem; }
+            .btn { padding: 12px 20px; }
         }
     </style>
 </head>
@@ -46,81 +68,111 @@
 <div class="wrapper" id="view-job">
     <span class="badge">Global Telecom Corp. | Berlin Headquarter</span>
     <h1>Change Manager (m/w/d)</h1>
-    <p style="font-size: 1.2rem; color: #94a3b8; margin-bottom: 30px;">Fokus: Internationale Expansion &
-        Organisationsentwicklung</p>
+    <p class="subtitle"><b>Fokus:</b> Internationale Expansion & Lead in der Organisationsentwicklung</p>
+    <p>Bewerbungsfrist: 15.06.2026</p>
 
     <h2>Die Herausforderung</h2>
-    <p>Nach erfolgreichen Markteintritten in London, Madrid, Paris und Südafrika steht unser nächster strategischer
-        Meilenstein bevor: Die Erschließung des Marktes in der Mongolei. Da dieses Projekt primär durch interne Experten
-        umgesetzt wird, suchen wir einen erfahrenen Change Manager, der die organisatorische Transformation steuert und
-        Belegschaftswiderstände aktiv abbaut.</p>
+    <p>Als internationaler Telekommunikationskonzern mit Fokus auf Festnetz- und Mobilfunk und Hauptsitz in Berlin
+        setzen wir unseren Wachstumskurs konsequent fort. Nach erfolgreichen Markteintritten in London, Paris, Madrid,
+        Rom und Südafrika steht unser nächster strategischer Meilenstein bevor: Die Erschließung des
+        Telekommunikationsmarktes in der Mongolei. Dieser Schritt ist essenziell, um durch neue Umsatzpotenziale unsere
+        finanzielle Stellung weiter auszubauen und unsere Position als echter Global Player langfristig zu verfestigen.
+        Zusätzlich erwarten wir einen Wissens- und Kompetenzaufbau durch internationale und interkulturelle Einflüsse.
+        Da dieses richtungsweisende Projekt, insbesondere in der Eröffnungsphase, primär durch unsere internen Experten
+        umgesetzt wird, suchen wir einen erfahrenen Change Manager. Ihre Aufgabe ist es, die organisatorische
+        Transformation zu steuern, die personellen Voraussetzungen zu sichern und Belegschaftswiderstände aktiv
+        abzubauen.</p>
+
+    <h3>Unsere Motiviation</h3>
+    <ul>
+        <li>Wissens- und Kompetenzaufbau</li>
+        <li>Neue Umsatzpotenziale etablieren</li>
+        <li>Ausbau unserer finanziellen Stellung</li>
+        <li>Positionierung als Global Player auf dem Weltmarkt</li>
+    </ul>
 
     <h3>Ihre Aufgaben</h3>
     <ul>
         <li><strong>Widerstände auflösen:</strong> Identifikation und Bearbeitung von Ängsten bezüglich Unsicherheit,
             Verlust von Besitzständen und Arbeitsbelastung nach der Südafrika-Expansion.
         </li>
-        <li><strong>Transparente Kommunikation:</strong> Etablierung verlässlicher Informationskanäle gegen informelle
-            Gerüchtebildung und Vorbeugung von aktivem Widerstand (fehlende Einsicht, Angst & Unsicherheit, Verlust von
-            Besitzständen, Unzufriedenheit)
-        </li>
         <ul>
-            <li><strong>Schwierigkeiten:</strong> Argumente könnten vom Personal als unglaubwürdig oder unzureichend
-                wahrgenommen werden.
+            <li><strong>Schwierigkeit:</strong> Präzise Identifikation der unterschiedlichen Widerstände innerhalb der
+                Organisation
             </li>
         </ul>
+
+        <li><strong>Transparente Kommunikation:</strong> Etablierung verlässlicher Informationskanäle gegen informelle
+            Gerüchtebildung und Vorbeugung von aktivem Widerstand (fehlende Einsicht, Angst & Unsicherheit, Verlust von
+            Besitzständen, Unzufriedenheit).
+            <ul>
+                <li><strong>Schwierigkeit:</strong> Argumente könnten vom Personal als unglaubwürdig oder unzureichend
+                    wahrgenommen werden.
+                </li>
+            </ul>
+        </li>
         <li><strong>Mitarbeitereinbindung:</strong> Aktive Beteiligung der Betroffenen bei der Ausgestaltung von
             Versetzungskriterien und Rahmenbedingungen.
             <ul>
-                <li><strong>Schwierigkeiten:</strong> Zeitaufwendiger Prozess, der schnelle strategische Entscheidungen
+                <li><strong>Schwierigkeit:</strong> Zeitaufwendiger Prozess, der schnelle strategische Entscheidungen
                     hemmt und Kompromisse erfordert.
                 </li>
             </ul>
         </li>
         <li><strong>Kulturelle Befähigung:</strong> Durchführung interkultureller Trainings zur Vorbereitung auf den
             mongolischen Markt.
+            <ul>
+                <li><strong>Schwierigkeit:</strong> Verursacht zusätzliche Kosten sowie Zeitaufwand; der tatsächliche
+                    Lernerfolg ist nicht garantiert.
+                </li>
+            </ul>
         </li>
-        <ul>
-            <li><strong>Schwierigkeiten:</strong> Verursacht zusätzliche Kosten sowie Zeitaufwand; der tatsächliche
-                Lernerfolg ist nicht garantiert.
-            </li>
-        </ul>
         <li><strong>Incentivierung:</strong> Konzeption von Anreizsystemen und Karriereperspektiven für
             Auslandseinsätze.
+            <ul>
+                <li><strong>Schwierigkeit:</strong> Kann zu Neid im restlichen Kollegium führen; extrinsische Motivation
+                    hält oft nicht langfristig an.
+                </li>
+            </ul>
         </li>
-        <ul>
-            <li><strong>Schwierigkeiten:</strong> Kann zu Neid im restlichen Kollegium führen; extrinsische Motivation
-                hält oft nicht langfristig an.
-            </li>
-        </ul>
     </ul>
 
     <h3>Ihr Profil</h3>
     <ul>
-        <li>Fundierte Erfahrung im Change Management im Rahmen internationaler Unternehmens-Expansionen.</li>
-        <li>Starke kommunikative Fähigkeiten zur Bewältigung von aktivem und verbalem Widerstand.</li>
+        <li>Starke kommunikative Fähigkeiten zur Bewältigung von aktivem und verbalem Widerstand
+            durch mangelnde Veränderungsbereitschaft (fehlende Einsicht, Angst & Unsicherheit, Verlust von
+            Besitzständen, Unzufriedenheit) seitens Mitarbeiter.
+        </li>
         <li>Empathie und mediative Kompetenz in Konfliktsituationen.</li>
+        <li>Fundierte Erfahrung im Change Management im Rahmen internationaler Unternehmens-Expansionen.</li>
     </ul>
 
-    <button class="btn" onclick="startQuiz()" style="margin-top: 20px;">Zum Pre-Application Quiz wechseln</button>
+    <button class="btn" onclick="startQuiz()">Einstellungstest</button>
 </div>
 
 <div class="wrapper hidden" id="view-quiz">
-    <h2>Pre-Application Quiz</h2>
-    <p>Beantworten Sie die Fragen basierend auf der Stellenanzeige.</p>
+    <h2>Einstellungstest</h2>
 
     <div class="progress-bar">
         <div class="progress-fill" id="quiz-progress"></div>
     </div>
 
     <div class="quiz-box">
-        <h3 id="question-text">Frage</h3>
+        <div class="quiz-question" id="question-text">Frage</div>
         <div id="options-container"></div>
     </div>
 
     <div id="quiz-feedback" class="alert hidden"></div>
 
     <button class="btn" id="btn-next" onclick="nextQuestion()" disabled>Nächste Frage</button>
+</div>
+
+<div class="wrapper hidden" id="view-result">
+    <h2>Testergebnis</h2>
+    <h3 id="result-score" style="font-size: 2rem; color: var(--primary-orange);"></h3>
+    <p id="result-text" style="font-weight: 600; font-size: 1.1rem; margin-bottom: 24px;"></p>
+    <button class="btn" onclick="downloadPDF()" style="margin-bottom: 12px;">Zusammenfassung runterladen</button>
+    <button class="btn" onclick="goToStart()">Zurück zum Start</button>
 </div>
 
 <script>
@@ -156,10 +208,12 @@
 
     let currentQuestion = 0;
     let selectedOption = null;
+    let correctAnswers = 0;
 
     function startQuiz() {
         document.getElementById('view-job').classList.add('hidden');
         document.getElementById('view-quiz').classList.remove('hidden');
+        correctAnswers = 0;
         showQuestion();
     }
 
@@ -192,13 +246,13 @@
         selectedOption = idx;
         const data = quizData[currentQuestion];
         const feedback = document.getElementById('quiz-feedback');
-
         const options = document.querySelectorAll('.option');
 
         if (idx === data.c) {
             element.classList.add('correct');
             feedback.className = "alert alert-success";
             feedback.innerText = "Richtige Antwort!";
+            correctAnswers++;
         } else {
             element.classList.add('wrong');
             options[data.c].classList.add('correct');
@@ -215,8 +269,43 @@
         if (currentQuestion < quizData.length) {
             showQuestion();
         } else {
-            document.getElementById('view-quiz').innerHTML = '<h2 style="text-align:center; margin-bottom:0;">Quiz beendet</h2>';
+            const percentage = Math.round((correctAnswers / quizData.length) * 100);
+            let resultMessage = "";
+
+            if (percentage <= 20) {
+                resultMessage = "Leider mangelhaft... Das reicht noch nicht";
+            } else if (percentage <= 40) {
+                resultMessage = "Unzureichend, bitte im nächsten Jahr nochmal versuchen";
+            } else if (percentage <= 60) {
+                resultMessage = "Damit haben wir eine Basis, aber es geht bestimmt besser";
+            } else if (percentage <= 80) {
+                resultMessage = "Die Chancen stehen nicht schlecht, aber wir brauchen nur die Besten";
+            } else {
+                resultMessage = "Herzlichen Glückwunsch, Test erfolgreich bestanden. Wir melden uns";
+            }
+
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+            document.getElementById('result-score').innerText = percentage + '%';
+            document.getElementById('result-text').innerText = resultMessage;
         }
+    }
+
+    function downloadPDF() {
+        const link = document.createElement('a');
+        link.href = 'Zusammenfassung.pdf';
+        link.download = 'Zusammenfassung.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function goToStart() {
+        currentQuestion = 0;
+        selectedOption = null;
+        correctAnswers = 0;
+        document.getElementById('view-result').classList.add('hidden');
+        document.getElementById('view-job').classList.remove('hidden');
     }
 </script>
 </body>
