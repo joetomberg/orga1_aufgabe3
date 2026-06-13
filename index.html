@@ -238,6 +238,11 @@
             div.onclick = () => selectOption(idx, div);
             container.appendChild(div);
         });
+        if (currentQuestion === quizData.length - 1) {
+    document.getElementById('btn-next').innerText = "Ergebnis anzeigen";
+} else {
+    document.getElementById('btn-next').innerText = "Nächste Frage";
+}
     }
 
     function selectOption(idx, element) {
